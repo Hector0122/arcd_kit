@@ -1,12 +1,23 @@
-import React from 'react';
-import { ActivityIndicator, Pressable, StyleProp, StyleSheet, Text, ViewStyle } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { useTheme } from './theme/ThemeContext'; // ajusta el import a donde viva tu ThemeContext
-import { radius, motion } from './tokens';
+import React from "react";
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  Text,
+  ViewStyle
+} from "react-native";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring
+} from "react-native-reanimated";
+import { useTheme } from "./theme/ThemeContext"; // ajusta el import a donde viva tu ThemeContext
+import { radius, motion } from "./tokens";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
-type ButtonVariant = 'primary' | 'danger' | 'ghost';
+type ButtonVariant = "primary" | "danger" | "ghost";
 
 interface Props {
   title: string;
@@ -34,17 +45,28 @@ interface Props {
  * El feedback de press es un scale con `motion.spring.press` (Reanimated) —
  * mismo spring en las 6 apps, ver `## Motion` en el README.
  */
-export default function Button({ title, onPress, disabled, loading, variant = 'primary', style }: Props) {
+export default function Button({
+  title,
+  onPress,
+  disabled,
+  loading,
+  variant = "primary",
+  style
+}: Props) {
   const { colors } = useTheme();
   const scale = useSharedValue(1);
 
   const background =
-    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : 'transparent';
-  const textColor = variant === 'ghost' ? colors.textSecondary : '#FFFFFF';
+    variant === "primary"
+      ? colors.primary
+      : variant === "danger"
+        ? colors.danger
+        : "transparent";
+  const textColor = variant === "ghost" ? colors.textSecondary : "#FFFFFF";
   const isDisabled = disabled || loading;
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
+    transform: [{ scale: scale.value }]
   }));
 
   return (
@@ -62,7 +84,7 @@ export default function Button({ title, onPress, disabled, loading, variant = 'p
         { backgroundColor: background },
         isDisabled && styles.disabled,
         animatedStyle,
-        style,
+        style
       ]}
     >
       {loading ? (
@@ -77,17 +99,17 @@ export default function Button({ title, onPress, disabled, loading, variant = 'p
 const styles = StyleSheet.create({
   base: {
     borderRadius: radius.sm,
-    borderCurve: 'continuous', // esquina "continua" tipo iOS (RN 0.71+), no-op en Android
+    borderCurve: "continuous", // esquina "continua" tipo iOS (RN 0.71+), no-op en Android
     paddingVertical: 12,
     paddingHorizontal: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center"
   },
   text: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600"
   },
   disabled: {
-    opacity: 0.5,
-  },
+    opacity: 0.5
+  }
 });

@@ -154,9 +154,23 @@ Regla: un solo hex por nombre de color en todo el sistema, sin excepciones — c
 
 **Estado:** las 6 apps ya migradas. VaultGaming es dark-only sin `ThemeContext` — ahí `theme/colors.ts` exporta `colors` estático en vez de un hook, no hace falta el patrón `useTheme()` de Varo si tu app tampoco tiene modo claro/oscuro.
 
+## Chequeo de actualización (`useAppUpdateCheck`)
+
+Hook que consulta el último GitHub Release del repo y avisa si hay versión nueva — pensado para apps distribuidas como APK sideload (sin Play Store). Copia `useAppUpdateCheck.ts` a cada app y llamalo una vez, típicamente en el componente raíz:
+
+```ts
+const update = useAppUpdateCheck('Hector0122/<repo-de-la-app>', '<versión actual>');
+// update ? mostrar banner/modal con Button "Actualizar" -> Linking.openURL(update.downloadUrl) : null
+```
+
+Sin instalación silenciosa — Android siempre exige confirmar instalar un APK externo, eso no se automatiza sin rootear. El hook solo automatiza detectar que hay versión nueva y armar el link directo al instalador. Requiere que el release tenga un `.apk` adjunto como asset y que el repo sea público (privado necesitaría token, no lo resuelve este hook).
+
+**Estado:** hoy solo vive en `arcd_kit/`, todavía no está copiado ni cableado en ninguna app — ver `## Pendientes`.
+
 ## Pendientes
 
 - **iOS:** terminar el linking de fuentes (`npx react-native-asset` o Xcode → *Copy Bundle Resources*) en las 5 apps React Native. Android ya está resuelto; sin forma de probar en iOS por ahora.
+- **Propagar `useAppUpdateCheck`:** copiarlo y cablearlo (banner/modal + botón "Actualizar") en las 6 apps — Varo, VaultGaming, Vaulta, Vellum, Veya, Velody, PokeV incluida. Por ahora solo existe el archivo en `arcd_kit/`.
 
 ## Siguiente paso opcional
 
