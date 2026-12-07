@@ -68,7 +68,7 @@ const spacing = evalLiteral(extractBlock(tokensSrc, 'spacing'));
 const radius = evalLiteral(extractBlock(tokensSrc, 'radius'));
 const iconSize = evalLiteral(extractBlock(tokensSrc, 'iconSize'));
 const hues = evalLiteral(extractBlock(tokensSrc, 'hues'), { semantic });
-const brands = evalLiteral(extractBlock(tokensSrc, 'brands'), { hues });
+const brands = evalLiteral(extractBlock(tokensSrc, 'brands'), { hues, neutrals });
 
 const motionBlock = extractBlock(tokensSrc, 'motion');
 const durationLiteral = motionBlock.match(/duration:\s*(\{[\s\S]*?\n\s*\})/)[1].replace(/\/\/.*$/gm, '');

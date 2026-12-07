@@ -194,7 +194,8 @@ export const type = {
 // Theme factory — mismo shape que ya usa Vaulta (el más completo hoy),
 // así la migración de cada app es mecánica: solo cambian primary/accent.
 // ---------------------------------------------------------------------------
-export type BrandAccent = { primary: string; accent: string };
+// `onPrimary` opcional: override explícito; si falta, sale de `onColor(primary)`.
+export type BrandAccent = { primary: string; accent: string; onPrimary?: string };
 
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace('#', '');
@@ -228,7 +229,7 @@ function contrast(a: string, b: string): number {
 
 // Texto sobre un relleno de marca: blanco mientras llegue a 3:1 (mínimo WCAG
 // para texto grande / controles); si no, casi-negro. Sale oscuro en teal (Vaulta,
-// Vital) y verde (Varo), blanco en el resto.
+// Vital) y en el verde de Varo, pero Varo lo fija en blanco (ver `brands.varo`).
 export function onColor(fill: string): string {
   return contrast(fill, neutrals[0]) >= 3 ? neutrals[0] : neutrals[950];
 }
@@ -278,7 +279,7 @@ export function createAppTheme(brand: BrandAccent) {
     textMuted: neutrals[400],
     primary: brand.primary,
     primarySoft: hexToRgba(brand.primary, softAlpha.light),
-    onPrimary: onColor(brand.primary),
+    onPrimary: brand.onPrimary ?? onColor(brand.primary),
     accent: brand.accent,
     accentSoft: hexToRgba(brand.accent, softAlpha.light),
     success: semantic.success.light,
@@ -303,7 +304,7 @@ export function createAppTheme(brand: BrandAccent) {
     textMuted: neutrals[600],
     primary: brand.primary,
     primarySoft: hexToRgba(brand.primary, softAlpha.dark),
-    onPrimary: onColor(brand.primary),
+    onPrimary: brand.onPrimary ?? onColor(brand.primary),
     accent: brand.accent,
     accentSoft: hexToRgba(brand.accent, softAlpha.dark),
     success: semantic.success.dark,
@@ -328,7 +329,8 @@ export type ThemeColors = AppTheme['light'];
 // colar un "casi-amarillo" o "casi-morado" nuevo por accidente.
 // ---------------------------------------------------------------------------
 export const brands = {
-  varo: { primary: hues.green, accent: hues.azure }, // finanzas
+  // onPrimary blanco por decisión de Héctor (dic 2026), aunque da 2.5:1 sobre el verde.
+  varo: { primary: hues.green, accent: hues.azure, onPrimary: neutrals[0] }, // finanzas
   gamevault: { primary: hues.red, accent: hues.amber }, // backlog de juegos / ofertas (antes `vaultgaming`) — el mismo rojo que danger
   vaulta: { primary: hues.teal, accent: hues.purple }, // fotos
   vellum: { primary: hues.slateBlue, accent: hues.amber }, // lector — antes usaba un dorado propio (#D9A441)

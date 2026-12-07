@@ -46,7 +46,7 @@ Regla: un solo hex por nombre de color (`hues`). Ninguna app inventa un casi-dup
 
 | Marca (`data-app`) | Dominio | Primary | Accent | Texto sobre primary |
 |---|---|---|---|---|
-| `varo` | Metas de ahorro | `#2FBF71` verde | `#4C8DFF` azul | oscuro |
+| `varo` | Metas de ahorro | `#2FBF71` verde | `#4C8DFF` azul | blanco (override) |
 | `gamevault` | Backlog y ofertas de juegos | `#E5484D` rojo | `#F5A623` ámbar | blanco |
 | `vaulta` | Fotos privadas | `#2BD4CE` teal | `#7B6BF5` morado | oscuro |
 | `vellum` | Lector con streaks | `#4A7DB8` azul apagado | `#F5A623` ámbar | blanco |
@@ -55,7 +55,9 @@ Regla: un solo hex por nombre de color (`hues`). Ninguna app inventa un casi-dup
 | `pokev` | Cartas Pokémon | `#EE1C25` rojo Pokéball | `#F97316` naranja | blanco |
 | `vital` | Equilibrio personal | `#2BD4CE` teal | `#F5A623` ámbar | oscuro |
 
-`onPrimary` se calcula con `onColor()`: el texto va en blanco mientras tenga contraste de al menos 3:1 con el color de marca; si no, va en casi-negro (`neutrals[950]`). El teal y el verde no llegan a 3:1 con blanco: el verde de Varo con texto blanco da 2.5:1.
+`onPrimary` se calcula con `onColor()`: el texto va en blanco mientras tenga contraste de al menos 3:1 con el color de marca; si no, va en casi-negro (`neutrals[950]`). El teal no llega a 3:1 con blanco, así que Vaulta y Vital llevan texto oscuro.
+
+**Excepción, decisión de Héctor (dic 2026):** `brands.varo` fija `onPrimary: neutrals[0]` (blanco), aunque blanco sobre el verde `#2FBF71` da 2.5:1, por debajo de 3:1. Así se mantiene el blanco que Varo ya usa. Una marca puede fijar su `onPrimary` así en `brands`; si no lo hace, se calcula por contraste.
 
 `brands.vaultgaming` ahora se llama `brands.gamevault`, el nombre real de la app. Nada importaba el nombre viejo.
 

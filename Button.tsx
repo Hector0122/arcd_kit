@@ -62,7 +62,7 @@ export default function Button({
       : variant === "danger"
         ? colors.danger
         : "transparent";
-  // onPrimary: blanco u oscuro según el contraste con el color de marca (teal y verde llevan texto oscuro)
+  // onPrimary: blanco u oscuro según el contraste con el color de marca (teal lleva texto oscuro; Varo fija blanco)
   const textColor =
     variant === "primary" ? colors.onPrimary : variant === "danger" ? "#FFFFFF" : colors.textSecondary;
   const isDisabled = disabled || loading;
