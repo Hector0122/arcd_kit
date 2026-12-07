@@ -1,58 +1,159 @@
 # arcd_kit
 
-Base común para Varo, VaultGaming, Vaulta, Vellum, Veya y Velody — mismos neutros, tipografía y motion; color de marca propio por app. Hoy es un **starter kit para copiar** (`tokens.ts` + `fonts/` se copian dentro de cada repo y se adaptan mínimamente), con el plan de convertirse en una librería instalable vía `package.json` (`@hector/arcd_kit`) una vez que valga la pena el salto. **En proceso.**
+Base visual común de las apps de producto: misma rampa de grises, spacing, radios, tipografía, motion e iconos. Cada app conserva su propio color de marca (`primary`/`accent`).
 
-> Abre `preview.html` directo en el navegador (sin servidor, sin build) para ver la guía visual: neutros, tipografía, motion y la paleta de cada app.
+Es un **kit para copiar**, no un paquete instalable. La fuente de verdad es `tokens.ts`. De ahí salen dos formatos:
 
-## Filosofía: familia, no clonación
-
-Estas 6 apps resuelven problemas distintos (finanzas, gaming, fotos, lectura, streaming, música). Ponerles el mismo color primario a todas mataría la identidad de cada una. Lo que sí es idéntico es la **estructura**: la misma rampa de grises, el mismo spacing, los mismos radios, la misma tipografía y — sobre todo — el mismo motion. Lo único que varía por app es `primary`/`accent`.
-
-## Qué se comparte vs. qué no
-
-| | Compartido en las 6 apps | Propio de cada app |
-|---|---|---|
-| Grises / superficies | ✅ `neutrals` | |
-| Spacing / radios / sombras | ✅ `spacing`, `radius`, `elevation` | |
-| Motion (duración, easing, spring) | ✅ `motion` | |
-| Tipografía (familias y escala) | ✅ `type`, `fontFamily` | |
-| Color primario / acento | | ✅ `brands.<app>` |
-| Semánticos (success/danger/warning) | ✅ `semantic` | |
-| Iconos (librería + set) | ✅ `react-native-vector-icons/MaterialCommunityIcons` | |
-| Botones (forma, radio, curva) | ✅ componente `Button` compartido | color de relleno (`primary`/`danger`) |
-
-## Tipografía
-
-- **Archivo Black** (`display`) — titulares grandes, empty states, números "hero". 1-2 veces por pantalla, nunca en párrafos.
-- **IBM Plex Mono** (`mono`) — labels, cifras, timestamps, badges, nav.
-- **Body** — se queda en la fuente del sistema (San Francisco / Roboto) a propósito; ni Archivo Black ni un mono son legibles en párrafos largos (crítico en Vellum).
-
-Mismo patrón que el portfolio web, para que ambos se sientan de la misma marca.
-
-| App | Dónde |
+| Plataforma | Qué se copia al repo de la app |
 |---|---|
-| Varo | wordmark "Varo" (Login), labels/cifras de `SummaryCard`, headers |
-| VaultGaming | wordmark "GameVault" (Login), headers |
-| Vaulta | 5 cifras de estadísticas en Profile (logo es SVG aparte) |
-| Veya | wordmark "VEYA" (Login), labels de la tab bar |
-| Vellum | wordmark "Vellum" (SignIn/SignUp) |
-| Velody | wordmark con gradiente, `font-mono-brand` (BPM, timestamps) — CSS/Tailwind v4, no linking nativo |
+| **React Native** | `tokens.ts`, `Button.tsx` y `fonts/*.ttf` |
+| **Web (PWAs con Vite)** | `tokens.css` (se genera desde `tokens.ts`) y la carpeta `fonts/` (`fonts.css` + `*.woff2`) |
 
-## Spacing & radios
+> Abre `preview.html` directo en el navegador (sin servidor ni build) para ver la guía visual: neutros, tipografía, motion y la paleta de cada app.
 
-Grid de 4pt: `12 · 16 · 20 · 24 · 32 · 40 · 64`. Radios: `xs · sm · md · lg · xl · pill`. Sin esta escala cada pantalla improvisaba el padding/redondeado a ojo — es lo que más empareja el conjunto visualmente incluso antes de tocar color de marca.
+## Quién lo usa
 
-## Botones
+| App | Plataforma | ¿Usa arcd_kit? | Por qué |
+|---|---|---|---|
+| **PokeV** | RN | Sí, `tokens.ts` | Familia oscura, marca `pokev` |
+| **Vaulta** | RN | Sí, `tokens.ts` | Familia oscura, marca `vaulta` |
+| **Vital** | RN | Sí, `tokens.ts` | Familia oscura, marca `vital` |
+| **Veya** | PWA | Una copia de `tokens.ts`, solo para colores. Candidata a `tokens.css` | Familia oscura, marca `veya` |
+| **Varo** | PWA | Una copia de `tokens.ts`, solo para colores, en claro y oscuro. Candidata a `tokens.css` | Familia, marca `varo` |
+| **GameVault** | PWA | Hoy tiene los hex del kit copiados a mano. Candidata a `tokens.css` | Familia oscura, marca `gamevault` |
+| Vellum (RN) | RN | Sí, `tokens.ts` | Se queda mientras exista la app nativa |
+| Vellum (web) | PWA | **No**, a propósito | Paleta "papel" y temas de lectura (claro, sepia, oscuro): es un lector, no un dashboard |
+| Viñeta | PWA | **No**, a propósito | Identidad de cuaderno escolar: fuentes Kalam y Atkinson Hyperlegible, coral, iconos dibujados a mano |
+| Vibes | Electron + Expo | **No**, a propósito | Tailwind con su propia paleta violeta y rosa |
+| Velody | C++/JUCE | No aplica | No puede consumir TS ni CSS. `brands.velody` queda como referencia de los hex |
 
-Componente `Button` propio (`Button.tsx`, copiar a cada app) — el `Button` nativo de RN no acepta `borderRadius`/`padding` y se ve distinto por plataforma. Fija:
+Adoptar `tokens.css` en Veya, Varo y GameVault es un paso aparte; este repo no toca las apps.
 
-- **Radio:** `radius.sm` (10), mismo valor en las 6 apps.
-- **Curva:** `borderCurve: 'continuous'` (superelipse de iOS; no-op en Android).
-- **Variantes:** `primary` (relleno de marca, default), `danger` (destructivo), `ghost` (sin relleno).
+## Qué se comparte y qué no
 
-Migración: copia `Button.tsx` a `src/components/` y reemplaza `<Button title=... onPress=... />` de RN por la versión con `variant=...`. Lee `colors.primary`/`colors.danger`/`colors.textSecondary` de `tokens.ts` — ajusta esas líneas si tu `colors.ts` no expone esos nombres todavía.
+| | Compartido | Propio de cada app |
+|---|---|---|
+| Grises y superficies | `neutrals` → `background`, `surface`, `text*`, `border*`… | |
+| Semánticos | `semantic` (success, danger, warning, info) | |
+| Spacing, radios, sombras, tamaño de icono | `spacing`, `radius`, `elevation`, `iconSize` | |
+| Motion | `motion` (duración, easing, spring) | |
+| Tipografía | `fontFamily`, `type` | |
+| Marca | | `brands.<app>`: `primary`, `accent`; de ahí salen `onPrimary`, `primarySoft` y `accentSoft` |
 
-## Motion
+### Colores por app
+
+Regla: un solo hex por nombre de color (`hues`). Ninguna app inventa un casi-duplicado.
+
+| Marca (`data-app`) | Dominio | Primary | Accent | Texto sobre primary |
+|---|---|---|---|---|
+| `varo` | Metas de ahorro | `#2FBF71` verde | `#4C8DFF` azul | blanco (override) |
+| `gamevault` | Backlog y ofertas de juegos | `#E5484D` rojo | `#F5A623` ámbar | blanco |
+| `vaulta` | Fotos privadas | `#2BD4CE` teal | `#7B6BF5` morado | oscuro |
+| `vellum` | Lector con streaks | `#4A7DB8` azul apagado | `#F5A623` ámbar | blanco |
+| `veya` | Pelis, series, anime | `#7B6BF5` morado | `#2BD4CE` teal | blanco |
+| `velody` | Separación de stems | `#3B82F6` azul | `#7B6BF5` morado | blanco |
+| `pokev` | Cartas Pokémon | `#EE1C25` rojo Pokéball | `#F97316` naranja | blanco |
+| `vital` | Equilibrio personal | `#2BD4CE` teal | `#F5A623` ámbar | oscuro |
+
+`onPrimary` se calcula con `onColor()`: el texto va en blanco mientras tenga contraste de al menos 3:1 con el color de marca; si no, va en casi-negro (`neutrals[950]`). El teal no llega a 3:1 con blanco, así que Vaulta y Vital llevan texto oscuro.
+
+**Excepción, decisión de Héctor (dic 2026):** `brands.varo` fija `onPrimary: neutrals[0]` (blanco), aunque blanco sobre el verde `#2FBF71` da 2.5:1, por debajo de 3:1. Así se mantiene el blanco que Varo ya usa. Una marca puede fijar su `onPrimary` así en `brands`; si no lo hace, se calcula por contraste.
+
+`brands.vaultgaming` ahora se llama `brands.gamevault`, el nombre real de la app. Nada importaba el nombre viejo.
+
+## Web (PWAs)
+
+### Instalar
+
+1. Copia `tokens.css` y la carpeta `fonts/` (con `fonts.css` y los `.woff2`) al repo de la app. Por ejemplo, `tokens.css` en `src/` y `fonts/` en `public/fonts/`.
+2. Impórtalos antes de tu CSS:
+   ```css
+   @import './tokens.css';
+   @import '/fonts/fonts.css'; /* o donde hayas puesto la carpeta */
+   ```
+3. Marca la app en `<html>`:
+   ```html
+   <html data-app="varo">                     <!-- claro u oscuro según el sistema -->
+   <html data-app="veya" data-theme="dark">   <!-- fijo en oscuro -->
+   ```
+   Para que el usuario elija el modo, cambia `document.documentElement.dataset.theme` a `'light'` o `'dark'`, o bórralo para volver al sistema. No hay que pasar colores desde JS. El tema queda aplicado desde el primer pintado, sin parpadeo.
+
+Pon `data-app` y `data-theme` en el mismo elemento (lo normal es `<html>`). También funcionan en un contenedor para mostrar varias marcas o modos en una misma página, como en un preview.
+
+### Variables
+
+| Grupo | Variables |
+|---|---|
+| Colores del tema | Las mismas claves que `AppThemeColors`: `--background`, `--surface`, `--surfaceAlt`, `--border`, `--borderLight`, `--text`, `--textSecondary`, `--textTertiary`, `--textMuted`, `--primary`, `--primarySoft`, `--onPrimary`, `--accent`, `--accentSoft`, `--success`, `--danger`, `--warning`, `--info`, `--overlay`, `--inputBg`, `--cardBg`, `--skeleton` |
+| Paleta cruda | `--neutral-0` … `--neutral-950`, `--hue-teal`, `--hue-amber`… (útil para colores de estado, como los de GameVault) |
+| Spacing | `--space-xxs` (4px) … `--space-huge` (64px) |
+| Radios | `--radius-xs` (6) · `--radius-sm` (10) · `--radius-md` (14) · `--radius-lg` (20) · `--radius-xl` (28) · `--radius-pill` |
+| Iconos | `--icon-sm` (18) · `--icon-md` (22) · `--icon-lg` (28) · `--icon-xl` (48) |
+| Motion | `--dur-instant` … `--dur-deliberate`, `--ease-standard`, `--ease-decelerate`, `--ease-accelerate` |
+| Sombras | `--shadow-sm`, `--shadow-md`, `--shadow-lg` |
+| Tipografía | `--font-display`, `--font-mono`, `--font-body`, y el shorthand completo de cada estilo: `--type-display`, `--type-h1`, `--type-h2`, `--type-body`, `--type-bodySm`, `--type-label`, `--type-caption` |
+
+Veya y Varo ya usan estos nombres de color (`var(--textSecondary)`, `var(--surfaceAlt)`). Al adoptar `tokens.css` solo hay que borrar el loop de `tema.ts` que hoy los pone desde JS.
+
+```css
+.tarjeta { padding: var(--space-md); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.etiqueta { font: var(--type-label); color: var(--textSecondary); text-transform: uppercase; }
+.wordmark { font: var(--type-display); }
+.chip { background: var(--primarySoft); color: var(--primary); }
+.panel { transition: transform var(--dur-base) var(--ease-standard); }
+```
+
+Los springs de `motion.spring` no tienen equivalente en CSS. Para el feedback de press en web basta un `transform: scale(.96)` con `--dur-fast`. Respeta `prefers-reduced-motion`; las tres PWAs ya lo hacen.
+
+### Botones: pill en web
+
+En las PWAs el botón principal es **pill** (`border-radius: var(--radius-pill)`), con `min-height: 44px`, `background: var(--primary)` y `color: var(--onPrimary)`. Las razones:
+
+- En RN, el radio 10 funciona porque va con `borderCurve: 'continuous'` (la superelipse de iOS). En web, `border-radius` solo da arcos circulares (`corner-shape` todavía no tiene soporte amplio), y 10px con arco circular se ve más duro y genérico que en nativo.
+- La pill no depende de la curva: se ve igual en cualquier navegador y tamaño.
+- Veya y Varo ya usan pill en web (botones, segmentados, chips). Es lo que ya se ve en producción. GameVault (hoy 12px) se alinea cuando adopte `tokens.css`.
+
+En nativo nada cambia: `Button.tsx` sigue con `radius.sm` y la curva continua.
+
+### Iconos en web
+
+Se usa el mismo set que en RN (Material Design Icons) con **`@mdi/js`**: son paths SVG que se importan de uno en uno, con tree-shaking y sin fuente de iconos. Veya, Varo y GameVault ya tienen este componente:
+
+```tsx
+import { mdiHomeVariant } from '@mdi/js';
+
+export function Icon({ path, size = 22, className }: { path: string; size?: number; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className={className}>
+      <path d={path} fill="currentColor" />
+    </svg>
+  );
+}
+
+<Icon path={mdiHomeVariant} />            // md (22) por default
+<Icon path={mdiStar} size={18} />          // sm — o en CSS: width/height: var(--icon-sm)
+```
+
+Los tamaños son los de `iconSize`: `sm` 18, `md` 22 (el default), `lg` 28 y `xl` 48. Nunca uses uno menor a `sm`. Los nombres coinciden con los de RN: `home-variant` → `mdiHomeVariant`.
+
+## React Native
+
+### Instalar
+
+1. Copia `tokens.ts` a `<app>/src/theme/tokens.ts`.
+2. En `theme/colors.ts`:
+   ```ts
+   import { createAppTheme, brands } from './tokens';
+   export const { light: lightColors, dark: darkColors } = createAppTheme(brands.<app>);
+   ```
+   Si la app solo tiene modo oscuro, exporta `createAppTheme(brands.<app>).dark` como `colors` estático (así lo hacen Vital y Veya).
+3. Los colores de **estado** (ok, riesgo) van a `success`/`danger`/`warning`. Los de **marca** (botón principal, tab activo) van a `primary`/`accent`, y el texto encima de `primary` va en `onPrimary`.
+
+### Botones
+
+`Button.tsx` reemplaza al `Button` nativo de RN, que no acepta `borderRadius` y se ve distinto en cada plataforma. Usa radio `radius.sm` (10) con `borderCurve: 'continuous'` y tiene tres variantes: `primary` (relleno de marca y texto `onPrimary`), `danger` y `ghost`. El feedback de press es un scale con `motion.spring.press` (Reanimated). Ajusta el import de `useTheme` al de tu app.
+
+### Motion
 
 | Token | Duración | Uso |
 |---|---|---|
@@ -63,125 +164,39 @@ Migración: copia `Button.tsx` a `src/components/` y reemplaza `<Button title=..
 | `deliberate` | 500ms | onboarding, hero |
 
 ```tsx
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, Easing } from 'react-native-reanimated';
-import { motion } from '../theme/tokens';
-
-const style = useAnimatedStyle(() => ({
-  opacity: withTiming(visible.value, {
-    duration: motion.duration.base,
-    easing: Easing.bezier(...motion.easing.standard),
-  }),
-}));
+withTiming(v, { duration: motion.duration.base, easing: Easing.bezier(...motion.easing.standard) });
+withSpring(v, motion.spring.press);
 ```
 
-Para feedback de tap usa `motion.spring.press` con `withSpring` (así lo hace `Button.tsx`). Requiere `react-native-reanimated` + `react-native-reanimated/plugin` en `babel.config.js` (último de la lista) y New Architecture activada.
+Requiere `react-native-reanimated` y su plugin al final de `babel.config.js`.
 
-## Iconos
+### Tipografía
 
-**Estándar:** `react-native-vector-icons` (v10.3.0) con el set **`MaterialCommunityIcons`** (~7,000 iconos) en las 6 apps. Un emoji es un glifo a color fijo del sistema — no obedece `color`, así que un tab activo pintado con emoji no se tiñe del color de marca; un icono vectorial sí.
+- **Archivo Black** (`display`): titulares, empty states y números "hero". Una o dos veces por pantalla.
+- **IBM Plex Mono** (`mono`): labels, cifras, timestamps, badges y nav.
+- **Body**: la fuente del sistema, a propósito. Es la más legible en párrafos largos.
 
-```ts
-export const iconSize = {
-  sm: 18, // secundario / inline junto a texto pequeño
-  md: 22, // default — tabs, headers, botones de acción
-  lg: 28, // avatares chicos, iconos destacados
-  xl: 48, // empty states / hero
-} as const;
-```
+`type.label` y `type.caption` **no llevan `fontWeight`**. En Android, combinar una `fontFamily` custom con `fontWeight` hace que RN busque una variante de peso que no existe y caiga en silencio a la fuente del sistema. El `.ttf` de Plex Mono ya es Medium.
 
-**Enlazar la fuente nativa (una vez por app):**
+Para enlazar las fuentes: copia `fonts/*.ttf` a `<app>/assets/fonts/`, agrega `react-native.config.js` con `assets: ['./assets/fonts']`, corre `npx react-native-asset` y recompila. Con Expo se usa `useFonts` de `expo-font`.
+
+### Iconos
+
+`react-native-vector-icons` 10.3 con el set **`MaterialCommunityIcons`** y los tamaños de `iconSize`. En Android, agrega `apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")` al final de `android/app/build.gradle`. En iOS, agrega `MaterialCommunityIcons.ttf` a `UIAppFonts` en `Info.plist` y corre `pod install`. Después recompila.
+
+## Mantenimiento
+
+Al tocar `tokens.ts`, regenera lo que depende de él antes de hacer commit:
 
 ```bash
-pnpm add react-native-vector-icons
-pnpm add -D @types/react-native-vector-icons
+node scripts/build-tokens-css.mjs    # tokens.css
+node scripts/sync-preview-data.mjs   # preview.html
 ```
 
-- **Android** — agregar al final de `android/app/build.gradle`:
-  ```gradle
-  apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")
-  ```
-- **iOS** — agregar a `Info.plist` dentro de `UIAppFonts`:
-  ```xml
-  <key>UIAppFonts</key>
-  <array>
-    <string>MaterialCommunityIcons.ttf</string>
-  </array>
-  ```
-  y correr `bundle exec pod install` en `ios/`.
-- Recompilar (`npm run android` / `npm run ios`) — Metro/Fast Refresh no recoge fuentes nativas nuevas.
+Ambos necesitan Node ≥ 22.18. CI corre `node scripts/build-tokens-css.mjs --check`, que falla si `tokens.css` no coincide con `tokens.ts`. También revisa los tipos de `tokens.ts`.
 
-**Integrar las fuentes de marca (Archivo Black / IBM Plex Mono) en cada app RN:**
+`preview.html` es HTML estático generado: `BRANDS` e `ICONS` en `scripts/sync-preview-data.mjs` son contenido editorial (nombre, dominio, icono de ejemplo). Los hex de marca salen de `tokens.ts`.
 
-Con Expo:
-```bash
-npx expo install expo-font
-```
-```tsx
-import { useFonts } from 'expo-font';
+## Archivo
 
-const [fontsLoaded] = useFonts({
-  'ArchivoBlack-Regular': require('./assets/fonts/ArchivoBlack-Regular.ttf'),
-  'IBMPlexMono-Medium': require('./assets/fonts/IBMPlexMono-Medium.ttf'),
-});
-```
-
-Con bare React Native: copia los `.ttf` de `fonts/` a `<app>/assets/fonts/`, agrega `react-native.config.js` (`assets: ['./assets/fonts']`), corre `npx react-native-asset` y recompila (`pod install` en iOS).
-
-## Colores por app
-
-Regla: un solo hex por nombre de color en todo el sistema, sin excepciones — cada app referencia `hues.<nombre>` en `tokens.ts`, nunca inventa un casi-duplicado nuevo.
-
-| App | Dominio | Primary | Accent |
-|---|---|---|---|
-| Varo | metas de ahorro | `#2FBF71` verde | `#4C8DFF` azul |
-| VaultGaming | backlog/deals de juegos | `#E5484D` rojo | `#F5A623` ámbar |
-| Vaulta | fotos privadas | `#2BD4CE` teal | `#7B6BF5` morado |
-| Veya | pelis/series/anime | `#7B6BF5` morado | `#2BD4CE` teal |
-| Vellum | lector con streaks | `#4A7DB8` azul apagado | `#F5A623` ámbar |
-| Velody | separación de stems / música | `#3B82F6` azul | `#7B6BF5` morado |
-
-## Cómo migrar una app
-
-1. Copia `tokens.ts` a `<app>/src/theme/tokens.ts`.
-2. En `theme/colors.ts`, reemplaza los colores estáticos por:
-   ```ts
-   import { createAppTheme, brands } from './tokens';
-   export const { light: lightColors, dark: darkColors } = createAppTheme(brands.<app>);
-   ```
-3. Revisa los usos de color en pantallas: los de **estado** (progreso ok/riesgo) van a `success/danger/warning`; los de **marca** (botón principal, header, tab activo) van a `primary`/`accent`.
-4. Vincula las fuentes (ver `## Tipografía` / `## Iconos`) y aplica `type.display`/`fontFamily.mono` donde antes había texto plano en headers/labels.
-5. Migra iconos a `MaterialCommunityIcons` y botones al `Button` compartido (ver secciones arriba).
-
-**Estado:** las 6 apps ya migradas. VaultGaming es dark-only sin `ThemeContext` — ahí `theme/colors.ts` exporta `colors` estático en vez de un hook, no hace falta el patrón `useTheme()` de Varo si tu app tampoco tiene modo claro/oscuro.
-
-## Chequeo de actualización (`useAppUpdateCheck`)
-
-Hook que consulta el último GitHub Release del repo y avisa si hay versión nueva — pensado para apps distribuidas como APK sideload (sin Play Store). Copia `useAppUpdateCheck.ts` a cada app y llamalo una vez, típicamente en el componente raíz:
-
-```ts
-const update = useAppUpdateCheck('Hector0122/<repo-de-la-app>', '<versión actual>');
-// update ? mostrar banner/modal con Button "Actualizar" -> Linking.openURL(update.downloadUrl) : null
-```
-
-Sin instalación silenciosa — Android siempre exige confirmar instalar un APK externo, eso no se automatiza sin rootear. El hook solo automatiza detectar que hay versión nueva y armar el link directo al instalador. Requiere que el release tenga un `.apk` adjunto como asset y que el repo sea público (privado necesitaría token, no lo resuelve este hook).
-
-**Estado:** hoy solo vive en `arcd_kit/`, todavía no está copiado ni cableado en ninguna app — ver `## Pendientes`.
-
-## Pendientes
-
-- **iOS:** terminar el linking de fuentes (`npx react-native-asset` o Xcode → *Copy Bundle Resources*) en las 5 apps React Native. Android ya está resuelto; sin forma de probar en iOS por ahora.
-- **Propagar `useAppUpdateCheck`:** copiarlo y cablearlo (banner/modal + botón "Actualizar") en las 6 apps — Varo, VaultGaming, Vaulta, Vellum, Veya, Velody, PokeV incluida. Por ahora solo existe el archivo en `arcd_kit/`.
-
-## Siguiente paso opcional
-
-Si esto prueba valer la pena después de migrar 2-3 apps, se puede convertir en un workspace real (pnpm) con `@hector/arcd_kit` como dependencia instalable en vez de copiar archivos — evita que los tokens se desincronicen entre repos.
-
-## Mantenimiento de `preview.html`
-
-`preview.html` / `preview.css` / `preview.js` están separados a propósito — el contenido (swatches, chips, paleta) es HTML estático, no un render en el navegador, porque casi no cambia. Si tocas `tokens.ts` (`neutrals`, `spacing`, `radius`, `motion.duration`, `iconSize`), corre esto antes de commitear para que `preview.html` no se desincronice:
-
-```bash
-node scripts/sync-preview-data.mjs
-```
-
-`BRANDS`/`ICONS` viven hardcodeados dentro del script, no en `preview.html` — mezclan valores reales con contenido editorial (qué app mostrar, qué icono de ejemplo) que no es 1:1 derivable de `tokens.ts`.
+`archivo/useAppUpdateCheck.ts` era solo para RN y ninguna app lo usa. PokeV, Vital y Vaulta tienen su propio `updates.ts` con el mismo mecanismo (GitHub Release + APK), y las PWAs se actualizan con su service worker. Se guarda solo como referencia.

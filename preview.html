@@ -1,4 +1,5 @@
-<title>Brand Kit</title>
+<meta charset="utf-8">
+<title>arcd_kit</title>
 <link rel="stylesheet" href="preview.css">
 
 <div class="sheet">
@@ -7,7 +8,7 @@
     <div>
       <span class="eyebrow">Spec&nbsp;01 · Sistema de identidad compartido</span>
       <h1 class="wordmark">Brand Kit</h1>
-      <p>Base común para Varo, VaultGaming, Vaulta, Vellum, Veya y Velody — mismos neutros, tipografía y motion; color de marca propio por app.</p>
+      <p>Base común para Varo, GameVault, Veya (PWAs) y PokeV, Vaulta, Vital (nativas) — mismos neutros, tipografía y motion; color de marca propio por app.</p>
     </div>
     <button class="theme-toggle" id="themeToggle" type="button">Modo oscuro</button>
   </div>
@@ -22,7 +23,7 @@
   <!-- FIG 01 — NEUTRALS -->
   <section class="fig" id="neutrals">
     <div class="fig-label">Fig. 01 — Neutros</div>
-    <h2>Una sola rampa de grises para las seis apps</h2>
+    <h2>Una sola rampa de grises para toda la familia</h2>
     <p class="fig-note">Es lo que más empareja el conjunto visualmente, incluso antes de tocar ningún color de marca. Ligero sesgo cálido a propósito — un gris puro se siente "sin decidir".</p>
     <div class="neutral-strip" id="neutralStrip">
     <div class="swatch" style="background:#FFFFFF"><span class="tag" style="color:#00000088">0</span></div>
@@ -82,7 +83,7 @@
   <section class="fig" id="spacing">
     <div class="fig-label">Fig. 03 — Spacing &amp; radios</div>
     <h2>Grid de 4pt, misma personalidad de esquina</h2>
-    <p class="fig-note">Hoy ninguna app tiene una escala explícita — cada pantalla improvisa el padding. Esta regla se comparte igual en las seis.</p>
+    <p class="fig-note">Hoy ninguna app tiene una escala explícita — cada pantalla improvisa el padding. Esta regla se comparte igual en toda la familia.</p>
     <div class="ruler" id="ruler">
     <div class="tick"><div class="bar" style="height:12.875px"></div><div class="num">4</div></div>
     <div class="tick"><div class="bar" style="height:15.75px"></div><div class="num">8</div></div>
@@ -108,7 +109,7 @@
   <section class="fig" id="buttons">
     <div class="fig-label">Fig. 04 — Botones</div>
     <h2>Un solo componente, un solo radio</h2>
-    <p class="fig-note">El <code>Button</code> nativo de React Native no acepta <code>borderRadius</code> — y se ve distinto por plataforma (Android: rectángulo relleno sin esquina; iOS: solo texto azul, sin relleno). Sin un componente propio, cada pantalla terminaba improvisando su propio radio en el resto de la UI: <code>3, 4, 5, 6, 8, 10, 12, 16, 20, 22, 28</code> — once valores distintos en un solo repo. El nuevo <code>Button</code> fija <code>radius.sm</code> (10) y una esquina "continua" (superelipse), tomando como referencia el lenguaje visual de los controles de iOS.</p>
+    <p class="fig-note">El <code>Button</code> nativo de React Native no acepta <code>borderRadius</code> — y se ve distinto por plataforma (Android: rectángulo relleno sin esquina; iOS: solo texto azul, sin relleno). Sin un componente propio, cada pantalla terminaba improvisando su propio radio en el resto de la UI: <code>3, 4, 5, 6, 8, 10, 12, 16, 20, 22, 28</code> — once valores distintos en un solo repo. El nuevo <code>Button</code> fija <code>radius.sm</code> (10) y una esquina "continua" (superelipse), tomando como referencia el lenguaje visual de los controles de iOS. <strong>Solo nativo:</strong> en las PWAs el botón es pill (<code>var(--radius-pill)</code>) — ver <code>README.md</code> → Botones.</p>
     <div class="button-compare">
       <div class="group">
         <div class="group-label">Antes — Button nativo</div>
@@ -279,11 +280,12 @@
     <div class="hue-chip"><i class="dot" style="background:#F5A623;border-radius:50%;display:inline-block"></i><span class="label">amber <span class="hex">#F5A623</span></span></div>
     <div class="hue-chip"><i class="dot" style="background:#E5484D;border-radius:50%;display:inline-block"></i><span class="label">red <span class="hex">#E5484D</span></span></div>
     <div class="hue-chip"><i class="dot" style="background:#F97316;border-radius:50%;display:inline-block"></i><span class="label">orange <span class="hex">#F97316</span></span></div>
+    <div class="hue-chip"><i class="dot" style="background:#EE1C25;border-radius:50%;display:inline-block"></i><span class="label">poke red <span class="hex">#EE1C25</span></span></div>
   </div>
     <div class="brand-grid" id="brandGrid">
     <div class="brand-unit">
       <div class="mock" style="background:#181B1F;color:#F7F8F9">
-        <div class="row"><span class="app-label" style="color:#9AA3AD">Varo · NUEVO</span>
+        <div class="row"><span class="app-label" style="color:#9AA3AD">Varo</span>
         <span class="pill" style="background:#2FBF71"></span></div>
         <div class="title">Metas de ahorro</div>
         <div class="sub" style="color:#9AA3AD">Vista previa de tema</div>
@@ -300,14 +302,14 @@
     </div>
     <div class="brand-unit">
       <div class="mock" style="background:#181B1F;color:#F7F8F9">
-        <div class="row"><span class="app-label" style="color:#9AA3AD">VaultGaming · NUEVO</span>
+        <div class="row"><span class="app-label" style="color:#9AA3AD">GameVault · RENOMBRADO</span>
         <span class="pill" style="background:#E5484D"></span></div>
         <div class="title">Backlog / ofertas de juegos</div>
         <div class="sub" style="color:#9AA3AD">Vista previa de tema</div>
         <span class="cta" style="background:#F5A623">Continuar</span>
       </div>
       <div class="brand-meta">
-        <div class="name">VaultGaming</div>
+        <div class="name">GameVault</div>
         <div class="domain">Backlog / ofertas de juegos</div>
         <div class="hexes">
           <span><i class="dot" style="background:#E5484D"></i>#E5484D</span>
@@ -334,7 +336,7 @@
     </div>
     <div class="brand-unit">
       <div class="mock" style="background:#F7F8F9;color:#101214">
-        <div class="row"><span class="app-label" style="color:#4E555F">Vellum · AJUSTADO</span>
+        <div class="row"><span class="app-label" style="color:#4E555F">Vellum</span>
         <span class="pill" style="background:#4A7DB8"></span></div>
         <div class="title">Lector con streaks</div>
         <div class="sub" style="color:#4E555F">Vista previa de tema</div>
@@ -351,7 +353,7 @@
     </div>
     <div class="brand-unit">
       <div class="mock" style="background:#181B1F;color:#F7F8F9">
-        <div class="row"><span class="app-label" style="color:#9AA3AD">Veya · AJUSTADO</span>
+        <div class="row"><span class="app-label" style="color:#9AA3AD">Veya</span>
         <span class="pill" style="background:#7B6BF5"></span></div>
         <div class="title">Pelis, series, anime</div>
         <div class="sub" style="color:#9AA3AD">Vista previa de tema</div>
@@ -368,18 +370,52 @@
     </div>
     <div class="brand-unit">
       <div class="mock" style="background:#181B1F;color:#F7F8F9">
-        <div class="row"><span class="app-label" style="color:#9AA3AD">Velody · CORREGIDO</span>
+        <div class="row"><span class="app-label" style="color:#9AA3AD">Velody</span>
         <span class="pill" style="background:#3B82F6"></span></div>
-        <div class="title">Separación de stems (Electron)</div>
+        <div class="title">Separación de stems</div>
         <div class="sub" style="color:#9AA3AD">Vista previa de tema</div>
         <span class="cta" style="background:#7B6BF5">Continuar</span>
       </div>
       <div class="brand-meta">
         <div class="name">Velody</div>
-        <div class="domain">Separación de stems (Electron)</div>
+        <div class="domain">Separación de stems</div>
         <div class="hexes">
           <span><i class="dot" style="background:#3B82F6"></i>#3B82F6</span>
           <span><i class="dot" style="background:#7B6BF5"></i>#7B6BF5</span>
+        </div>
+      </div>
+    </div>
+    <div class="brand-unit">
+      <div class="mock" style="background:#181B1F;color:#F7F8F9">
+        <div class="row"><span class="app-label" style="color:#9AA3AD">PokeV · NUEVO</span>
+        <span class="pill" style="background:#EE1C25"></span></div>
+        <div class="title">Colección de cartas Pokémon</div>
+        <div class="sub" style="color:#9AA3AD">Vista previa de tema</div>
+        <span class="cta" style="background:#F97316">Continuar</span>
+      </div>
+      <div class="brand-meta">
+        <div class="name">PokeV</div>
+        <div class="domain">Colección de cartas Pokémon</div>
+        <div class="hexes">
+          <span><i class="dot" style="background:#EE1C25"></i>#EE1C25</span>
+          <span><i class="dot" style="background:#F97316"></i>#F97316</span>
+        </div>
+      </div>
+    </div>
+    <div class="brand-unit">
+      <div class="mock" style="background:#181B1F;color:#F7F8F9">
+        <div class="row"><span class="app-label" style="color:#9AA3AD">Vital · NUEVO</span>
+        <span class="pill" style="background:#2BD4CE"></span></div>
+        <div class="title">Equilibrio personal</div>
+        <div class="sub" style="color:#9AA3AD">Vista previa de tema</div>
+        <span class="cta" style="background:#F5A623">Continuar</span>
+      </div>
+      <div class="brand-meta">
+        <div class="name">Vital</div>
+        <div class="domain">Equilibrio personal</div>
+        <div class="hexes">
+          <span><i class="dot" style="background:#2BD4CE"></i>#2BD4CE</span>
+          <span><i class="dot" style="background:#F5A623"></i>#F5A623</span>
         </div>
       </div>
     </div>
@@ -387,8 +423,8 @@
   </section>
 
   <footer class="colophon">
-    brand-kit/ · tokens.ts + fonts/ + README.md · copiar en cada repo, no paquete instalable (todavía)
-    <br>Estado del plan y próximos pasos: ver <code>README.md</code> → <code>## Pendientes (para retomar)</code> — no se duplica aquí para no desincronizarse.
+    arcd_kit/ · tokens.ts (RN) + tokens.css y fonts/fonts.css (web) · se copian a cada repo, no es paquete instalable
+    <br>Quién lo usa y cómo: ver <code>README.md</code> — no se duplica aquí para no desincronizarse.
   </footer>
 
 </div>

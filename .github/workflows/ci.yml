@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: tokens.css al día con tokens.ts
+        run: node scripts/build-tokens-css.mjs --check
+      - name: preview.html al día con tokens.ts
+        run: node scripts/sync-preview-data.mjs && git diff --exit-code preview.html
+      - name: Typecheck tokens.ts
+        run: npx -y -p typescript@5.9.3 tsc --noEmit --strict --target es2022 tokens.ts

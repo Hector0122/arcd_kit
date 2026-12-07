@@ -68,6 +68,7 @@ const spacing = evalLiteral(extractBlock(tokensSrc, 'spacing'));
 const radius = evalLiteral(extractBlock(tokensSrc, 'radius'));
 const iconSize = evalLiteral(extractBlock(tokensSrc, 'iconSize'));
 const hues = evalLiteral(extractBlock(tokensSrc, 'hues'), { semantic });
+const brands = evalLiteral(extractBlock(tokensSrc, 'brands'), { hues, neutrals });
 
 const motionBlock = extractBlock(tokensSrc, 'motion');
 const durationLiteral = motionBlock.match(/duration:\s*(\{[\s\S]*?\n\s*\})/)[1].replace(/\/\/.*$/gm, '');
@@ -83,15 +84,17 @@ const DURATION_CAPTIONS = {
   deliberate: 'onboarding, hero',
 };
 
-// Contenido editorial — no deriva de tokens.ts.
+// Contenido editorial (nombre, dominio, badge); primary/accent salen de `brands` en tokens.ts.
 const BRANDS = [
-  { name: 'Varo', domain: 'Metas de ahorro', primary: '#2FBF71', accent: '#4C8DFF', dark: true, badge: 'NUEVO' },
-  { name: 'VaultGaming', domain: 'Backlog / ofertas de juegos', primary: '#E5484D', accent: '#F5A623', dark: true, badge: 'NUEVO' },
-  { name: 'Vaulta', domain: 'Fotos privadas', primary: '#2BD4CE', accent: '#7B6BF5', dark: true, badge: '' },
-  { name: 'Vellum', domain: 'Lector con streaks', primary: '#4A7DB8', accent: '#F5A623', dark: false, badge: 'AJUSTADO' },
-  { name: 'Veya', domain: 'Pelis, series, anime', primary: '#7B6BF5', accent: '#2BD4CE', dark: true, badge: 'AJUSTADO' },
-  { name: 'Velody', domain: 'Separación de stems (Electron)', primary: '#3B82F6', accent: '#7B6BF5', dark: true, badge: 'CORREGIDO' },
-];
+  { key: 'varo', name: 'Varo', domain: 'Metas de ahorro', dark: true, badge: '' },
+  { key: 'gamevault', name: 'GameVault', domain: 'Backlog / ofertas de juegos', dark: true, badge: 'RENOMBRADO' },
+  { key: 'vaulta', name: 'Vaulta', domain: 'Fotos privadas', dark: true, badge: '' },
+  { key: 'vellum', name: 'Vellum', domain: 'Lector con streaks', dark: false, badge: '' },
+  { key: 'veya', name: 'Veya', domain: 'Pelis, series, anime', dark: true, badge: '' },
+  { key: 'velody', name: 'Velody', domain: 'Separación de stems', dark: true, badge: '' },
+  { key: 'pokev', name: 'PokeV', domain: 'Colección de cartas Pokémon', dark: true, badge: 'NUEVO' },
+  { key: 'vital', name: 'Vital', domain: 'Equilibrio personal', dark: true, badge: 'NUEVO' },
+].map((b) => ({ ...b, ...brands[b.key] }));
 const ICONS = [
   { before: '🏠', name: 'home-variant', where: 'Varo · tab Inicio', path: 'M12,3L20,9V21H15V14H9V21H4V9L12,3Z' },
   { before: '💳', name: 'credit-card-outline', where: 'Varo · tab Movimientos', path: 'M20,8H4V6H20M20,18H4V12H20M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z' },
