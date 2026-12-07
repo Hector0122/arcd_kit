@@ -25,6 +25,8 @@
   --hue-red: #E5484D;
   --hue-orange: #F97316;
   --hue-pokeRed: #EE1C25;
+  --hue-coral: #D85A30;
+  --hue-pink: #EC4899;
   --space-xxs: 4px;
   --space-xs: 8px;
   --space-sm: 12px;
@@ -161,9 +163,9 @@
   --onPrimary: #0A0B0D;
 }
 [data-app="vellum"] {
-  --primary: #4A7DB8;
-  --accent: #F5A623;
-  --onPrimary: #FFFFFF;
+  --primary: #F5A623;
+  --accent: #4A7DB8;
+  --onPrimary: #0A0B0D;
 }
 [data-app="veya"] {
   --primary: #7B6BF5;
@@ -184,4 +186,14 @@
   --primary: #2BD4CE;
   --accent: #F5A623;
   --onPrimary: #0A0B0D;
+}
+[data-app="vineta"] {
+  --primary: #D85A30;
+  --accent: #F5A623;
+  --onPrimary: #FFFFFF;
+}
+[data-app="vibes"] {
+  --primary: #EC4899;
+  --accent: #7B6BF5;
+  --onPrimary: #FFFFFF;
 }

@@ -94,6 +94,8 @@ const BRANDS = [
   { key: 'velody', name: 'Velody', domain: 'Separación de stems', dark: true, badge: '' },
   { key: 'pokev', name: 'PokeV', domain: 'Colección de cartas Pokémon', dark: true, badge: 'NUEVO' },
   { key: 'vital', name: 'Vital', domain: 'Equilibrio personal', dark: true, badge: 'NUEVO' },
+  { key: 'vineta', name: 'Viñeta', domain: 'Dibujo paso a paso', dark: false, badge: 'NUEVO' },
+  { key: 'vibes', name: 'Vibes', domain: 'Música sin anuncios', dark: true, badge: 'NUEVO' },
 ].map((b) => ({ ...b, ...brands[b.key] }));
 const ICONS = [
   { before: '🏠', name: 'home-variant', where: 'Varo · tab Inicio', path: 'M12,3L20,9V21H15V14H9V21H4V9L12,3Z' },
