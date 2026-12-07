@@ -1,3 +1,6 @@
+// ARCHIVADO (dic 2026) — solo React Native y ninguna app lo usa: PokeV y Vital
+// (`src/services/updates.ts`) y Vaulta (`api/updates.ts`) tienen su propia versión, y
+// las PWAs se actualizan solas con su service worker. Se deja como referencia.
 import { useEffect, useState } from 'react';
 
 interface UpdateInfo {

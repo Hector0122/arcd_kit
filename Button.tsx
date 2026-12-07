@@ -39,11 +39,11 @@ interface Props {
  *
  * Radio y curva de esquina tomados de referencia del estilo de controles de
  * Apple: esquina "continua" (superelipse, no arco circular) + radio ligero.
- * Mismo radio en las 6 apps — es lo que las hace sentir de la misma familia
+ * Mismo radio en todas las apps nativas — es lo que las hace sentir de la misma familia
  * aunque cada una tenga su propio `primary`.
  *
  * El feedback de press es un scale con `motion.spring.press` (Reanimated) —
- * mismo spring en las 6 apps, ver `## Motion` en el README.
+ * mismo spring en todas las apps nativas, ver `## Motion` en el README.
  */
 export default function Button({
   title,
@@ -62,7 +62,9 @@ export default function Button({
       : variant === "danger"
         ? colors.danger
         : "transparent";
-  const textColor = variant === "ghost" ? colors.textSecondary : "#FFFFFF";
+  // onPrimary: blanco u oscuro según el contraste con el color de marca (teal y verde llevan texto oscuro)
+  const textColor =
+    variant === "primary" ? colors.onPrimary : variant === "danger" ? "#FFFFFF" : colors.textSecondary;
   const isDisabled = disabled || loading;
 
   const animatedStyle = useAnimatedStyle(() => ({
