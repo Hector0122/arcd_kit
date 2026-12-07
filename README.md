@@ -22,12 +22,12 @@ Es un **kit para copiar**, no un paquete instalable. La fuente de verdad es `tok
 | **Varo** | PWA | Una copia de `tokens.ts`, solo para colores, en claro y oscuro. Candidata a `tokens.css` | Familia, marca `varo` |
 | **GameVault** | PWA | Hoy tiene los hex del kit copiados a mano. Candidata a `tokens.css` | Familia oscura, marca `gamevault` |
 | Vellum (RN) | RN | Sí, `tokens.ts` | Se queda mientras exista la app nativa |
-| Vellum (web) | PWA | **No**, a propósito | Paleta "papel" y temas de lectura (claro, sepia, oscuro): es un lector, no un dashboard |
-| Viñeta | PWA | **No**, a propósito | Identidad de cuaderno escolar: fuentes Kalam y Atkinson Hyperlegible, coral, iconos dibujados a mano |
-| Vibes | Electron + Expo | **No**, a propósito | Tailwind con su propia paleta violeta y rosa |
+| **Vellum (web)** | PWA | Sí, `tokens.css` (rediseño pendiente) | Marca `vellum`. **Excepción:** conserva sus temas claro, sepia y oscuro, pero solo en la página de lectura |
+| **Viñeta** | PWA | Sí, `tokens.css` (rediseño pendiente) | Marca `vineta`. **Excepción:** conserva el estilo cuaderno (papel cuadriculado, Kalam, trazos a mano), pero solo dentro del área de dibujo |
+| **Vibes** | Electron + Expo | Sí, `tokens.css` (rediseño pendiente) | Familia oscura, marca `vibes`. **Excepción:** no cambia de framework; su tema de Tailwind apunta a las variables de los tokens |
 | Velody | C++/JUCE | No aplica | No puede consumir TS ni CSS. `brands.velody` queda como referencia de los hex |
 
-Adoptar `tokens.css` en Veya, Varo y GameVault es un paso aparte; este repo no toca las apps.
+Adoptar `tokens.css` en Veya, Varo, GameVault, Vellum (web), Viñeta y Vibes es un paso aparte; este repo no toca las apps.
 
 ## Qué se comparte y qué no
 
@@ -49,13 +49,21 @@ Regla: un solo hex por nombre de color (`hues`). Ninguna app inventa un casi-dup
 | `varo` | Metas de ahorro | `#2FBF71` verde | `#4C8DFF` azul | blanco (override) |
 | `gamevault` | Backlog y ofertas de juegos | `#E5484D` rojo | `#F5A623` ámbar | blanco |
 | `vaulta` | Fotos privadas | `#2BD4CE` teal | `#7B6BF5` morado | oscuro |
-| `vellum` | Lector con streaks | `#4A7DB8` azul apagado | `#F5A623` ámbar | blanco |
+| `vellum` | Lector con streaks | `#F5A623` ámbar | `#4A7DB8` azul apagado | oscuro |
 | `veya` | Pelis, series, anime | `#7B6BF5` morado | `#2BD4CE` teal | blanco |
 | `velody` | Separación de stems | `#3B82F6` azul | `#7B6BF5` morado | blanco |
 | `pokev` | Cartas Pokémon | `#EE1C25` rojo Pokéball | `#F97316` naranja | blanco |
 | `vital` | Equilibrio personal | `#2BD4CE` teal | `#F5A623` ámbar | oscuro |
+| `vineta` | Dibujo paso a paso | `#D85A30` coral | `#F5A623` ámbar | blanco |
+| `vibes` | Música sin anuncios | `#EC4899` rosa | `#7B6BF5` morado | blanco |
 
-`onPrimary` se calcula con `onColor()`: el texto va en blanco mientras tenga contraste de al menos 3:1 con el color de marca; si no, va en casi-negro (`neutrals[950]`). El teal no llega a 3:1 con blanco, así que Vaulta y Vital llevan texto oscuro.
+`onPrimary` se calcula con `onColor()`: el texto va en blanco mientras tenga contraste de al menos 3:1 con el color de marca; si no, va en casi-negro (`neutrals[950]`). El teal y el ámbar no llegan a 3:1 con blanco, así que Vaulta, Vital y Vellum llevan texto oscuro.
+
+Vellum, Viñeta y Vibes traían sus propios tonos y se unificaron a `hues`, sin casi-duplicados:
+
+- **Vellum**: su ámbar `#E2A33B` pasa a `#F5A623` (`hues.amber`, el mismo de `warning`). Son casi el mismo color, y ninguno sirve como texto sobre blanco (2.2:1 y 2.0:1), así que el ajuste no cambia nada en claro. En las dos versiones el texto encima va oscuro. El azul `#4A7DB8`, que antes era su primary, queda de accent. Vellum (RN) sigue con el primary azul hasta que vuelva a copiar `tokens.ts`.
+- **Viñeta**: su coral `#D85A30` entra como `hues.coral`. Es más oscuro y rojizo que `orange`. Da 3.9:1 con blanco y 5.1:1 sobre el fondo oscuro, así que se lee en los dos modos y lleva texto blanco. El accent es el ámbar de sus estrellas.
+- **Vibes**: su rosa `#EC4899` (pink-500) entra como `hues.pink`: 3.5:1 con blanco y 5.6:1 sobre el fondo oscuro. Su violeta `#8B5CF6` se unifica al `purple` del kit (`#7B6BF5`) para el accent.
 
 **Excepción, decisión de Héctor (dic 2026):** `brands.varo` fija `onPrimary: neutrals[0]` (blanco), aunque blanco sobre el verde `#2FBF71` da 2.5:1, por debajo de 3:1. Así se mantiene el blanco que Varo ya usa. Una marca puede fijar su `onPrimary` así en `brands`; si no lo hace, se calcula por contraste.
 

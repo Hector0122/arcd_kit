@@ -58,14 +58,16 @@ export const semantic = {
 export const hues = {
   green: semantic.success.light, // Varo — ahorro = progreso, mismo verde que success
   azure: semantic.info.light, // Varo (acento) — mismo azul que info
-  slateBlue: '#4A7DB8', // Vellum — azul apagado de "papel", distinto de azure a propósito
+  slateBlue: '#4A7DB8', // Vellum (acento) — azul apagado de "papel", distinto de azure a propósito
   blue: '#3B82F6', // Velody — azul vívido de marca (antes blue-500/600 de Tailwind, sin curar), distinto de azure/slateBlue a propósito
   teal: '#2BD4CE', // Vaulta / Veya / Vital
-  purple: '#7B6BF5', // Vaulta / Veya / Velody
-  amber: semantic.warning.light, // GameVault / Vellum / Vital — mismo ámbar que warning
+  purple: '#7B6BF5', // Vaulta / Veya / Velody / vibes (su violet-500 #8B5CF6 se unifica aquí)
+  amber: semantic.warning.light, // GameVault / Vellum / Vital / viñeta — mismo ámbar que warning (Vellum web usaba #E2A33B)
   red: semantic.danger.light, // GameVault — mismo rojo que danger, sin excepción
   orange: '#F97316', // PokeV (acento) — naranja de llama
   pokeRed: '#EE1C25', // PokeV — rojo saturado de Pokéball, distinto a propósito del `red` (=danger, más apagado/rosado)
+  coral: '#D85A30', // viñeta — coral de lápiz, más oscuro y rojizo que `orange`; 3.9:1 con blanco, 5.1:1 sobre el fondo oscuro
+  pink: '#EC4899', // vibes — su pink-500 de Tailwind; 3.5:1 con blanco, 5.6:1 sobre el fondo oscuro
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -333,9 +335,11 @@ export const brands = {
   varo: { primary: hues.green, accent: hues.azure, onPrimary: neutrals[0] }, // finanzas
   gamevault: { primary: hues.red, accent: hues.amber }, // backlog de juegos / ofertas (antes `vaultgaming`) — el mismo rojo que danger
   vaulta: { primary: hues.teal, accent: hues.purple }, // fotos
-  vellum: { primary: hues.slateBlue, accent: hues.amber }, // lector — antes usaba un dorado propio (#D9A441)
+  vellum: { primary: hues.amber, accent: hues.slateBlue }, // lector — el ámbar lo identifica; antes primary slateBlue y un dorado propio (#D9A441, luego #E2A33B en web)
   veya: { primary: hues.purple, accent: hues.teal }, // pelis/series/anime — antes usaba su propio morado/teal
   velody: { primary: hues.blue, accent: hues.purple }, // música — auditado 2026-08-11: el color real en uso es un degradado azul→morado (título, CTAs), no naranja/ámbar como se documentó antes sin auditar el código
   pokev: { primary: hues.pokeRed, accent: hues.orange }, // colección de cartas Pokémon — rojo de Pokéball + naranja de llama
   vital: { primary: hues.teal, accent: hues.amber }, // equilibrio personal — calma (teal) + calidez (ámbar)
+  vineta: { primary: hues.coral, accent: hues.amber }, // dibujo — coral de su cuaderno + el dorado de sus estrellas
+  vibes: { primary: hues.pink, accent: hues.purple }, // música — rosa de sus acciones + el violeta de su degradado
 } as const satisfies Record<string, BrandAccent>;
